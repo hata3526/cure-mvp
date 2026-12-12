@@ -544,7 +544,7 @@ serve(async (req) => {
     if (!events.length) {
       const extra =
         text +
-        "\n\n※必ず events に1件以上出力してください（分かる範囲で構いません）。";
+        "\n\n※OCRで確認できる非空セルだけを再確認し、該当がなければ events は空配列にしてください。";
       parsed = await callModel(sheetHintISO, extra, doc?.ocr_json ?? {}, model);
       events = Array.isArray(parsed?.events) ? parsed.events : [];
     }
